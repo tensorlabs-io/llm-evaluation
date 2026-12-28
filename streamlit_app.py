@@ -446,11 +446,12 @@ def rouge_l(hyp: str, ref: str) -> float:
 
 
 def rouge_1(hyp: str, ref: str) -> float:
-    h_set = set(hyp.lower().split())
-    r_list = ref.lower().split()
-    if not r_list:
+    """Compute unigram recall, clipping matches to the count in each text."""
+    ref_tokens = ref.lower().split()
+    if not ref_tokens:
         return 0.0
-    return sum(1 for t in r_list if t in h_set) / len(r_list)
+    overlap = Counter(hyp.lower().split()) & Counter(ref_tokens)
+    return sum(overlap.values()) / len(ref_tokens)
 
 
 def semantic_sim(text1: str, text2: str) -> float:
